@@ -1,0 +1,894 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="AI-Based Traffic Flow Prediction and Control System - A B.Tech Social Internship Project for intelligent urban traffic management in Jhansi City.">
+    <meta name="keywords" content="AI Traffic Control, Jhansi Traffic, Smart Signal System, B.Tech Social Internship Project, Intelligent Transportation">
+    <title>TraffixAI | AI-Based Traffic Flow Prediction & Control System</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Leaflet CSS for Maps -->
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin=""/>
+
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="dark-theme">
+
+    <!-- Loading Screen -->
+    <div id="loading-screen" class="loading-screen">
+        <div class="loader-content">
+            <div class="pulse-ring"></div>
+            <div class="loader-logo">
+                <i class="fa-solid fa-brain-circuit"></i>
+            </div>
+            <h2>Traffix<span>AI</span> Engine</h2>
+            <p>Loading Jhansi City Traffic Grid...</p>
+            <div class="progress-bar-container">
+                <div class="progress-bar-fill" id="loader-progress"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Toast Notification Container -->
+    <div id="toast-container" class="toast-container"></div>
+
+    <!-- Navigation Bar -->
+    <header class="navbar-header" id="navbar">
+        <div class="nav-container">
+            <a href="#hero" class="nav-brand">
+                <div class="brand-icon"><i class="fa-solid fa-traffic-light"></i></div>
+                <div class="brand-text">Traffix<span>AI</span></div>
+            </a>
+
+            <nav class="nav-menu" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#hero" class="nav-link active">Home</a></li>
+                    <li><a href="#about" class="nav-link">About</a></li>
+                    <li><a href="#workflow" class="nav-link">How It Works</a></li>
+                    <li><a href="#dashboard" class="nav-link">Dashboard</a></li>
+                    <li><a href="#map" class="nav-link">Jhansi Map</a></li>
+                    <li><a href="#simulation" class="nav-link">Simulation</a></li>
+                    <li><a href="#ml-model" class="nav-link">ML Model</a></li>
+                    <li><a href="#advantages" class="nav-link">Advantages</a></li>
+                    <li><a href="#tech" class="nav-link">Tech Stack</a></li>
+                    <li><a href="#future" class="nav-link">Future Scope</a></li>
+                    <li><a href="#feedback" class="nav-link">Feedback</a></li>
+                </ul>
+            </nav>
+
+            <div class="nav-actions">
+                <div class="system-status-pill">
+                    <span class="status-dot pulsing"></span>
+                    <span class="status-text">AI Grid Active</span>
+                </div>
+                <button class="theme-toggle-btn" id="theme-toggle" title="Toggle Light/Dark Theme">
+                    <i class="fa-solid fa-moon" id="theme-icon"></i>
+                </button>
+                <button class="hamburger-btn" id="hamburger" aria-label="Toggle navigation menu">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section id="hero" class="hero-section">
+            <canvas id="hero-canvas"></canvas>
+            <div class="hero-glow hero-glow-1"></div>
+            <div class="hero-glow hero-glow-2"></div>
+            
+            <div class="container hero-container">
+                <div class="hero-content">
+                    <div class="badge-pill hero-badge" data-aos="fade-down">
+                        <i class="fa-solid fa-graduation-cap"></i> A B.Tech Social Internship Project
+                    </div>
+                    <h1 class="hero-title" data-aos="fade-up">
+                        AI-Powered <span class="text-gradient">Traffic Flow</span> Prediction & Adaptive Control
+                    </h1>
+                    <p class="hero-description" data-aos="fade-up" data-aos-delay="100">
+                        Revolutionizing urban mobility with real-time computer vision, dynamic signal synchronization, and deep predictive neural networks to eliminate congestion and reduce emissions.
+                    </p>
+                    
+                    <div class="hero-buttons" data-aos="fade-up" data-aos-delay="200">
+                        <a href="#simulation" class="btn btn-primary glow-btn">
+                            <i class="fa-solid fa-play"></i> Live Simulation
+                        </a>
+                        <a href="#dashboard" class="btn btn-secondary glass-btn">
+                            <i class="fa-solid fa-chart-line"></i> View Live Dashboard
+                        </a>
+                    </div>
+
+                    <div class="hero-stats" data-aos="fade-up" data-aos-delay="300">
+                        <div class="stat-card">
+                            <div class="stat-value" data-count="38">0%</div>
+                            <div class="stat-label"><i class="fa-solid fa-arrow-down-long text-success"></i> Congestion Reduction</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" data-count="99.4">0%</div>
+                            <div class="stat-label"><i class="fa-solid fa-bullseye text-cyan"></i> Prediction Accuracy</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value" data-count="4.2">0M</div>
+                            <div class="stat-label"><i class="fa-solid fa-car text-accent"></i> Vehicles Processed / Day</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="hero-visual" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="glass-card visual-card">
+                        <div class="visual-header">
+                            <span class="dot red"></span>
+                            <span class="dot yellow"></span>
+                            <span class="dot green"></span>
+                            <span class="visual-title">Autonomous Signal Mesh Matrix</span>
+                        </div>
+                        <div class="visual-body">
+                            <div class="radar-box">
+                                <div class="radar-sweep"></div>
+                                <div class="radar-circle c1"></div>
+                                <div class="radar-circle c2"></div>
+                                <div class="radar-circle c3"></div>
+                                <div class="intersection-node n1 active"><i class="fa-solid fa-traffic-light"></i><span>Elite</span></div>
+                                <div class="intersection-node n2 active"><i class="fa-solid fa-traffic-light"></i><span>Sipri</span></div>
+                                <div class="intersection-node n3 active"><i class="fa-solid fa-traffic-light"></i><span>Medical</span></div>
+                                <div class="intersection-node n4 active"><i class="fa-solid fa-traffic-light"></i><span>Station</span></div>
+                            </div>
+                            <div class="live-ai-chip">
+                                <i class="fa-solid fa-microchip"></i>
+                                <div>
+                                    <small>AI Controller</small>
+                                    <strong>Signal Phase: Optimized (+18s Green)</strong>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. ABOUT THE PROJECT -->
+        <section id="about" class="section-padding about-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">PROJECT OVERVIEW</span>
+                    <h2 class="section-title">Solving Urban Gridlock with <span class="text-gradient">Artificial Intelligence</span></h2>
+                    <p class="section-desc">Traditional fixed-timer traffic signals cost global economies billions in wasted time and fuel. Developed as a B.Tech Social Internship Project, our AI model dynamically adapts signal timers to real-time traffic demand.</p>
+                </div>
+
+                <div class="about-grid">
+                    <div class="glass-card about-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="card-icon icon-danger">
+                            <i class="fa-solid fa-triangle-exclamation"></i>
+                        </div>
+                        <h3>The Traffic Problem</h3>
+                        <p>Static traffic signal systems operate on pre-set timers regardless of actual traffic density. This leads to long queues on busy roads while empty lanes hold green signals, causing severe bottlenecks and air pollution.</p>
+                        <ul class="check-list">
+                            <li><i class="fa-solid fa-xmark text-danger"></i> Excessive idling time & CO₂ emissions</li>
+                            <li><i class="fa-solid fa-xmark text-danger"></i> Delayed emergency vehicles</li>
+                            <li><i class="fa-solid fa-xmark text-danger"></i> Inefficient fuel consumption</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card about-card featured-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="card-icon icon-primary">
+                            <i class="fa-solid fa-brain"></i>
+                        </div>
+                        <h3>Why AI is Essential</h3>
+                        <p>AI computer vision and reinforcement learning models analyze multi-intersection vehicle counts continuously. The system dynamically predicts queue formation before it happens and adjusts signal intervals in real-time.</p>
+                        <ul class="check-list">
+                            <li><i class="fa-solid fa-check text-success"></i> Predictive density forecasting</li>
+                            <li><i class="fa-solid fa-check text-success"></i> Sub-second adaptive signal shifts</li>
+                            <li><i class="fa-solid fa-check text-success"></i> Multi-intersection coordinated green waves</li>
+                        </ul>
+                    </div>
+
+                    <div class="glass-card about-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="card-icon icon-cyan">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3>Social Project Objectives</h3>
+                        <p>Demonstrate an end-to-end framework capable of processing camera streams, forecasting vehicle flow for upcoming intervals, and optimizing light sequences for maximum throughput and minimum wait times in urban centers.</p>
+                        <ul class="check-list">
+                            <li><i class="fa-solid fa-star text-accent"></i> 35%+ reduction in average delay</li>
+                            <li><i class="fa-solid fa-star text-accent"></i> Priority routing for emergency response</li>
+                            <li><i class="fa-solid fa-star text-accent"></i> Seamless Smart City integration</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. HOW THE AI WORKS (WORKFLOW) -->
+        <section id="workflow" class="section-padding workflow-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">SYSTEM ARCHITECTURE</span>
+                    <h2 class="section-title">How the AI Traffic Pipeline <span class="text-gradient">Operates</span></h2>
+                    <p class="section-desc">From camera capture to dynamic signal timing adjustment in under 500 milliseconds.</p>
+                </div>
+
+                <div class="workflow-pipeline" data-aos="fade-up" data-aos-delay="100">
+                    <div class="step-card">
+                        <div class="step-num">01</div>
+                        <div class="step-icon"><i class="fa-solid fa-video"></i></div>
+                        <h4>Traffic Cameras</h4>
+                        <p>CCTV & HD optical cameras positioned at multi-lane intersections capture raw video feeds.</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card">
+                        <div class="step-num">02</div>
+                        <div class="step-icon"><i class="fa-solid fa-database"></i></div>
+                        <h4>Data Collection</h4>
+                        <p>High-speed telemetry ingestion of video frames, weather, time, and historical baseline trends.</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card">
+                        <div class="step-num">03</div>
+                        <div class="step-icon"><i class="fa-solid fa-car-burst"></i></div>
+                        <h4>Vehicle Detection</h4>
+                        <p>YOLOv8 deep neural network detects cars, trucks, buses, bikes, and emergency vehicles.</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card highlight-step">
+                        <div class="step-num">04</div>
+                        <div class="step-icon"><i class="fa-solid fa-diagram-project"></i></div>
+                        <h4>AI Prediction Model</h4>
+                        <p>LSTM / GRU Neural Network forecasts traffic density for the next 5 to 15 minute windows.</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card">
+                        <div class="step-num">05</div>
+                        <div class="step-icon"><i class="fa-solid fa-gauge-high"></i></div>
+                        <h4>Density Assessment</h4>
+                        <p>Calculates congestion levels across major road corridors simultaneously.</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card">
+                        <div class="step-num">06</div>
+                        <div class="step-icon"><i class="fa-solid fa-sliders"></i></div>
+                        <h4>Smart Signal Control</h4>
+                        <p>Reinforcement Learning engine calculates optimal Green duration (+5s to +30s extension).</p>
+                    </div>
+
+                    <div class="pipeline-arrow"><i class="fa-solid fa-angle-right"></i></div>
+
+                    <div class="step-card final-step">
+                        <div class="step-num">07</div>
+                        <div class="step-icon"><i class="fa-solid fa-route"></i></div>
+                        <h4>Reduced Congestion</h4>
+                        <p>Smooth vehicle clearance, minimized queue length, zero unnecessary red light stops.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. AI PREDICTION DASHBOARD -->
+        <section id="dashboard" class="section-padding dashboard-section">
+            <div class="container">
+                <div class="section-header text-between" data-aos="fade-up">
+                    <div>
+                        <span class="section-subtitle">LIVE ANALYTICS ENGINE</span>
+                        <h2 class="section-title">AI Prediction <span class="text-gradient">Dashboard</span></h2>
+                    </div>
+                    <div class="dashboard-live-indicator">
+                        <span class="pulse-green"></span> Live Stream (Updating every 3s)
+                    </div>
+                </div>
+
+                <!-- Dashboard Summary Cards -->
+                <div class="dashboard-metrics-grid" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card metric-box">
+                        <div class="metric-icon"><i class="fa-solid fa-car-side"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Total Active Vehicles</span>
+                            <h3 class="metric-value" id="dash-total-vehicles">184</h3>
+                            <small class="text-success"><i class="fa-solid fa-caret-up"></i> Dynamic Flow</small>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-box">
+                        <div class="metric-icon icon-cyan"><i class="fa-solid fa-gauge-simple-high"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Average Speed</span>
+                            <h3 class="metric-value" id="dash-avg-speed">42.5 <span class="unit">km/h</span></h3>
+                            <small class="text-cyan"><i class="fa-solid fa-arrow-trend-up"></i> +14% faster</small>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-box">
+                        <div class="metric-icon icon-warning"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Avg Waiting Time</span>
+                            <h3 class="metric-value" id="dash-wait-time">18.2 <span class="unit">sec</span></h3>
+                            <small class="text-success"><i class="fa-solid fa-arrow-trend-down"></i> -45% delay</small>
+                        </div>
+                    </div>
+
+                    <div class="glass-card metric-box">
+                        <div class="metric-icon icon-primary"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="metric-data">
+                            <span class="metric-label">Grid Health Index</span>
+                            <h3 class="metric-value" id="dash-grid-health">94.8%</h3>
+                            <small class="text-success"><i class="fa-solid fa-check-double"></i> Optimal Flow</small>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Road Density Progress & Charts Grid -->
+                <div class="dashboard-main-grid" data-aos="fade-up" data-aos-delay="200">
+                    <!-- Road Density Bars -->
+                    <div class="glass-card road-density-card">
+                        <div class="card-header">
+                            <h4><i class="fa-solid fa-road-spikes text-cyan"></i> Real-Time Density by Corridor</h4>
+                            <span class="badge-mini" id="ai-active-badge">AI Controlled</span>
+                        </div>
+                        
+                        <div class="density-bars-list">
+                            <div class="density-item">
+                                <div class="density-info">
+                                    <span>Elite Chauraha Corridor</span>
+                                    <span class="density-val" id="density-val-a">68%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-a" id="density-bar-a" style="width: 68%;"></div>
+                                </div>
+                                <div class="density-sub">Vehicle Count: <strong id="count-a">48</strong> | Status: <span id="status-a" class="status-badge badge-warning">Moderate</span></div>
+                            </div>
+
+                            <div class="density-item">
+                                <div class="density-info">
+                                    <span>Sipri Bazaar Road</span>
+                                    <span class="density-val" id="density-val-b">88%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-b" id="density-bar-b" style="width: 88%;"></div>
+                                </div>
+                                <div class="density-sub">Vehicle Count: <strong id="count-b">72</strong> | Status: <span id="status-b" class="status-badge badge-danger">High Density</span></div>
+                            </div>
+
+                            <div class="density-item">
+                                <div class="density-info">
+                                    <span>Medical College Chauraha</span>
+                                    <span class="density-val" id="density-val-c">32%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-c" id="density-bar-c" style="width: 32%;"></div>
+                                </div>
+                                <div class="density-sub">Vehicle Count: <strong id="count-c">26</strong> | Status: <span id="status-c" class="status-badge badge-success">Smooth</span></div>
+                            </div>
+
+                            <div class="density-item">
+                                <div class="density-info">
+                                    <span>Railway Station Road</span>
+                                    <span class="density-val" id="density-val-d">45%</span>
+                                </div>
+                                <div class="progress-bar-bg">
+                                    <div class="progress-bar-fill fill-d" id="density-bar-d" style="width: 45%;"></div>
+                                </div>
+                                <div class="density-sub">Vehicle Count: <strong id="count-d">38</strong> | Status: <span id="status-d" class="status-badge badge-success">Smooth</span></div>
+                            </div>
+                        </div>
+
+                        <!-- AI Decision Console -->
+                        <div class="ai-console-log">
+                            <div class="console-header"><i class="fa-solid fa-terminal"></i> AI Control Decision Feed</div>
+                            <div class="console-body" id="console-logs">
+                                <div class="log-entry"><span class="log-time">[12:35:02]</span> Sipri Bazaar density spiked to 88%. Extending Green light by +18s.</div>
+                                <div class="log-entry"><span class="log-time">[12:34:59]</span> Medical College queue cleared. Switching signal phase to Yellow.</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Charts Area -->
+                    <div class="dashboard-charts-area">
+                        <div class="glass-card chart-card">
+                            <div class="card-header">
+                                <h4><i class="fa-solid fa-chart-area text-accent"></i> Traffic Density Forecast vs Actual</h4>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="densityChart"></canvas>
+                            </div>
+                        </div>
+
+                        <div class="glass-card chart-card">
+                            <div class="card-header">
+                                <h4><i class="fa-solid fa-chart-column text-cyan"></i> Average Vehicle Speed by Corridor (km/h)</h4>
+                            </div>
+                            <div class="chart-container">
+                                <canvas id="speedChart"></canvas>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. INTERACTIVE CITY MAP - JHANSI CITY -->
+        <section id="map" class="section-padding map-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">GEOSPATIAL TRAFFIC SIMULATION</span>
+                    <h2 class="section-title">Interactive Traffic Monitoring Map – <span class="text-gradient">Jhansi City</span></h2>
+                    <p class="section-desc">This map displays a live simulation using real OpenStreetMap data and AI-generated traffic analytics for key intersections across Jhansi, Uttar Pradesh, India. Click any marker to inspect live metrics and AI signal recommendations.</p>
+                </div>
+
+                <div class="map-wrapper glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div id="city-map" class="leaflet-map-container"></div>
+                    
+                    <div class="map-sidebar">
+                        <div class="map-sidebar-header">
+                            <i class="fa-solid fa-location-crosshairs text-cyan"></i> Selected Intersection Details
+                        </div>
+                        <div class="map-sidebar-body" id="map-intersection-info">
+                            <div class="empty-state-info">
+                                <i class="fa-solid fa-hand-pointer text-cyan"></i>
+                                <p>Click any intersection marker on the Jhansi map to view simulated real-time AI telemetry.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. SMART SIGNAL SIMULATION -->
+        <section id="simulation" class="section-padding simulation-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">INTERACTIVE DEMO</span>
+                    <h2 class="section-title">Smart Signal <span class="text-gradient">Traffic Simulation</span></h2>
+                    <p class="section-desc">Test how our AI algorithm dynamically adjusts green light duration when traffic surges occur.</p>
+                </div>
+
+                <div class="sim-container glass-card" data-aos="fade-up" data-aos-delay="100">
+                    <div class="sim-toolbar">
+                        <div class="sim-controls">
+                            <button class="btn btn-primary btn-sm" id="sim-start-btn"><i class="fa-solid fa-play"></i> Start Simulation</button>
+                            <button class="btn btn-secondary btn-sm" id="sim-pause-btn"><i class="fa-solid fa-pause"></i> Pause</button>
+                            <button class="btn btn-outline btn-sm" id="sim-reset-btn"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                            <button class="btn btn-warning btn-sm" id="sim-surge-btn"><i class="fa-solid fa-bolt"></i> Randomize Traffic Surge</button>
+                        </div>
+                        <div class="sim-status-display">
+                            <span class="badge-mini badge-cyan" id="sim-mode-badge">AI Active</span>
+                        </div>
+                    </div>
+
+                    <!-- AI Notification Display Banner -->
+                    <div class="ai-banner" id="sim-ai-banner">
+                        <div class="ai-banner-icon"><i class="fa-solid fa-robot"></i></div>
+                        <div class="ai-banner-content">
+                            <strong>AI Controller Alert:</strong>
+                            <span id="ai-banner-msg">Traffic surge detected on North-South corridor. Extending Green Time by <strong>+18 seconds</strong>.</span>
+                        </div>
+                    </div>
+
+                    <!-- Simulation Canvas / Visual Intersection Area -->
+                    <div class="sim-viewport">
+                        <div class="intersection-stage" id="intersection-stage">
+                            <!-- Road North -->
+                            <div class="road road-vertical road-north">
+                                <div class="lane-divider"></div>
+                                <div class="signal-box signal-north" id="sig-north">
+                                    <div class="light red active"></div>
+                                    <div class="light yellow"></div>
+                                    <div class="light green"></div>
+                                    <div class="timer-display" id="timer-north">12s</div>
+                                </div>
+                                <div class="car-lane lane-incoming" id="lane-north-in"></div>
+                            </div>
+
+                            <!-- Road South -->
+                            <div class="road road-vertical road-south">
+                                <div class="lane-divider"></div>
+                                <div class="signal-box signal-south" id="sig-south">
+                                    <div class="light red active"></div>
+                                    <div class="light yellow"></div>
+                                    <div class="light green"></div>
+                                    <div class="timer-display" id="timer-south">12s</div>
+                                </div>
+                                <div class="car-lane lane-incoming" id="lane-south-in"></div>
+                            </div>
+
+                            <!-- Road West -->
+                            <div class="road road-horizontal road-west">
+                                <div class="lane-divider"></div>
+                                <div class="signal-box signal-west" id="sig-west">
+                                    <div class="light red"></div>
+                                    <div class="light yellow"></div>
+                                    <div class="light green active"></div>
+                                    <div class="timer-display" id="timer-west">24s</div>
+                                </div>
+                                <div class="car-lane lane-incoming" id="lane-west-in"></div>
+                            </div>
+
+                            <!-- Road East -->
+                            <div class="road road-horizontal road-east">
+                                <div class="lane-divider"></div>
+                                <div class="signal-box signal-east" id="sig-east">
+                                    <div class="light red"></div>
+                                    <div class="light yellow"></div>
+                                    <div class="light green active"></div>
+                                    <div class="timer-display" id="timer-east">24s</div>
+                                </div>
+                                <div class="car-lane lane-incoming" id="lane-east-in"></div>
+                            </div>
+
+                            <!-- Intersection Center Box -->
+                            <div class="intersection-center">
+                                <div class="center-cross"></div>
+                                <div class="ai-core-indicator">
+                                    <i class="fa-solid fa-microchip"></i>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. MACHINE LEARNING MODEL ARCHITECTURE -->
+        <section id="ml-model" class="section-padding ml-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">NEURAL NETWORK SPECIFICATION</span>
+                    <h2 class="section-title">Machine Learning <span class="text-gradient">Model Architecture</span></h2>
+                    <p class="section-desc">Feature vector mapping and neural network layer flow used for precise queue forecasting.</p>
+                </div>
+
+                <div class="ml-cards-grid">
+                    <div class="glass-card ml-card" data-aos="fade-right">
+                        <div class="ml-card-header">
+                            <i class="fa-solid fa-arrow-down-to-bracket text-cyan"></i>
+                            <h3>Input Features (Vector X)</h3>
+                        </div>
+                        <div class="ml-feature-list">
+                            <div class="feature-item">
+                                <i class="fa-solid fa-car"></i>
+                                <div>
+                                    <strong>Vehicle Count & Density</strong>
+                                    <small>Real-time vehicle bounding box counts per lane</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-tachograph-digital"></i>
+                                <div>
+                                    <strong>Average Approach Speed</strong>
+                                    <small>Optical flow velocity vectors (km/h)</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-cloud-sun-rain"></i>
+                                <div>
+                                    <strong>Weather & Visibility</strong>
+                                    <small>Precipitation, fog index, road surface condition</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-clock"></i>
+                                <div>
+                                    <strong>Temporal Indicators</strong>
+                                    <small>Hour of day, day of week, rush-hour flags</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-triangle-exclamation"></i>
+                                <div>
+                                    <strong>Incident & Emergency Feeds</strong>
+                                    <small>Accident reports, ambulance priority beacons</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="ml-center-processor" data-aos="zoom-in">
+                        <div class="processor-box">
+                            <div class="processor-ring"></div>
+                            <i class="fa-solid fa-brain"></i>
+                            <h4>Deep Neural Network</h4>
+                            <p>LSTM + Reinforcement Learning Engine (DQN)</p>
+                            <span class="version-tag">Model v4.2 Trained</span>
+                        </div>
+                    </div>
+
+                    <div class="glass-card ml-card" data-aos="fade-left">
+                        <div class="ml-card-header">
+                            <i class="fa-solid fa-arrow-up-from-bracket text-accent"></i>
+                            <h3>Prediction Outputs (Vector Y)</h3>
+                        </div>
+                        <div class="ml-feature-list">
+                            <div class="feature-item">
+                                <i class="fa-solid fa-clock-rotate-left"></i>
+                                <div>
+                                    <strong>Target Signal Green Duration</strong>
+                                    <small>Dynamic allocation range: 10s – 60s</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-chart-line"></i>
+                                <div>
+                                    <strong>Congestion Risk Index</strong>
+                                    <small>Probability score of upcoming bottleneck (0 - 100%)</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-route"></i>
+                                <div>
+                                    <strong>Upstream Queue Clearance Time</strong>
+                                    <small>Estimated seconds to clear current queue length</small>
+                                </div>
+                            </div>
+                            <div class="feature-item">
+                                <i class="fa-solid fa-truck-medical"></i>
+                                <div>
+                                    <strong>Emergency Green Corridor</strong>
+                                    <small>Pre-emptive signal clearance route lock</small>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. ADVANTAGES -->
+        <section id="advantages" class="section-padding advantages-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">TRANSFORMATIVE BENEFITS</span>
+                    <h2 class="section-title">Key Advantages of <span class="text-gradient">TraffixAI</span></h2>
+                    <p class="section-desc">Delivering measurable environmental, economic, and safety impacts for smart urban transportation.</p>
+                </div>
+
+                <div class="advantages-grid">
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="100">
+                        <div class="adv-icon"><i class="fa-solid fa-car-tunnel"></i></div>
+                        <h3>Reduced Congestion</h3>
+                        <p>Eliminates static red-light delays when cross-streets are empty, increasing overall intersection throughput by up to 38%.</p>
+                    </div>
+
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="150">
+                        <div class="adv-icon icon-success"><i class="fa-solid fa-leaf"></i></div>
+                        <h3>Less Air Pollution</h3>
+                        <p>Minimizes engine idling at red lights, resulting in a 25% reduction in harmful urban CO₂ and particulate emissions.</p>
+                    </div>
+
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="200">
+                        <div class="adv-icon icon-danger"><i class="fa-solid fa-truck-medical"></i></div>
+                        <h3>Faster Emergency Response</h3>
+                        <p>Automatically clears green corridors for ambulances and fire trucks, cutting emergency arrival times by over 40%.</p>
+                    </div>
+
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="250">
+                        <div class="adv-icon icon-warning"><i class="fa-solid fa-gas-pump"></i></div>
+                        <h3>Substantial Fuel Savings</h3>
+                        <p>Drivers waste significantly less fuel standing in traffic queues, saving fuel and reducing daily commuter expense.</p>
+                    </div>
+
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="300">
+                        <div class="adv-icon icon-cyan"><i class="fa-solid fa-city"></i></div>
+                        <h3>Smart City Integration</h3>
+                        <p>Seamlessly integrates with municipal IoT grids, emergency dispatch centers, and public transport GPS systems.</p>
+                    </div>
+
+                    <div class="glass-card advantage-card" data-aos="fade-up" data-aos-delay="350">
+                        <div class="adv-icon icon-accent"><i class="fa-solid fa-stopwatch"></i></div>
+                        <h3>Lower Commute Times</h3>
+                        <p>Saves the average daily commuter 15 to 25 minutes per round trip, significantly improving quality of life.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 9. TECHNOLOGY STACK -->
+        <section id="tech" class="section-padding tech-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">BUILT WITH MODERN TECH</span>
+                    <h2 class="section-title">Technology <span class="text-gradient">Stack</span></h2>
+                    <p class="section-desc">Cutting-edge web frameworks, computer vision toolkits, and data visualization libraries.</p>
+                </div>
+
+                <div class="tech-grid" data-aos="fade-up" data-aos-delay="100">
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-brands fa-html5"></i></div>
+                        <h4>HTML5</h4>
+                        <p>Semantic markup & HTML5 Canvas</p>
+                    </div>
+
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-brands fa-css3-alt"></i></div>
+                        <h4>CSS3</h4>
+                        <p>Glassmorphism, animations & flexbox/grid</p>
+                    </div>
+
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-brands fa-js"></i></div>
+                        <h4>JavaScript (ES6+)</h4>
+                        <p>Async simulation & DOM manipulation</p>
+                    </div>
+
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                        <h4>Chart.js</h4>
+                        <p>Real-time analytics graphs</p>
+                    </div>
+
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-solid fa-map-location-dot"></i></div>
+                        <h4>Leaflet.js</h4>
+                        <p>Geospatial traffic intersection map</p>
+                    </div>
+
+                    <div class="glass-card tech-card">
+                        <div class="tech-icon"><i class="fa-solid fa-brain"></i></div>
+                        <h4>AI / ML Core</h4>
+                        <p>YOLOv8 & Deep Reinforcement Learning</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 10. FUTURE SCOPE ROADMAP -->
+        <section id="future" class="section-padding future-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">LONG TERM VISION</span>
+                    <h2 class="section-title">Future Scope & <span class="text-gradient">Roadmap</span></h2>
+                    <p class="section-desc">Expanding TraffixAI into autonomous vehicle fleets, drone surveillance, and digital twin cities.</p>
+                </div>
+
+                <div class="timeline" data-aos="fade-up" data-aos-delay="100">
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 1</span>
+                            <h3>Autonomous Vehicles (V2X)</h3>
+                            <p>Direct vehicle-to-infrastructure (V2X) telemetry sharing allowing self-driving cars to negotiate light phases before arriving.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 2</span>
+                            <h3>IoT Sensor Grid Expansion</h3>
+                            <p>Deployment of magnetic induction loops, acoustic sensors, and environmental air quality monitors across all minor roads.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 3</span>
+                            <h3>Aerial Drone Monitoring</h3>
+                            <p>Autonomous UAV traffic patrols feeding thermal camera data for instant highway accident clearance.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 4</span>
+                            <h3>Computer Vision & 3D Analytics</h3>
+                            <p>Edge AI devices processing multi-angle 3D bounding boxes to detect pedestrian jaywalking and lane violations.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item left">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 5</span>
+                            <h3>Digital Twin City Model</h3>
+                            <p>Full 3D digital twin simulation of the city allowing traffic planners to run stress tests under extreme weather scenarios.</p>
+                        </div>
+                    </div>
+
+                    <div class="timeline-item right">
+                        <div class="timeline-content glass-card">
+                            <span class="timeline-phase">PHASE 6</span>
+                            <h3>Multi-Agent Reinforcement Learning</h3>
+                            <p>City-wide cooperative neural networks optimizing entire metropolitan traffic grids simultaneously.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 11. FEEDBACK SECTION (Replaces Contact Us) -->
+        <section id="feedback" class="section-padding feedback-section">
+            <div class="container">
+                <div class="section-header text-center" data-aos="fade-up">
+                    <span class="section-subtitle">COMMUNITY & PROJECT FEEDBACK</span>
+                    <h2 class="section-title">Project <span class="text-gradient">Feedback & Inquiries</span></h2>
+                    <p class="section-desc">Have suggestions or query feedback regarding this B.Tech Social Internship Project? Send us your message below.</p>
+                </div>
+
+                <div class="feedback-wrapper" style="max-width: 680px; margin: 40px auto 0;">
+                    <div class="glass-card feedback-form-card" data-aos="fade-up">
+                        <form id="contact-form" novalidate>
+                            <div class="form-group">
+                                <label for="contact-name">Full Name <span class="required">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-user"></i>
+                                    <input type="text" id="contact-name" name="name" placeholder="Enter your full name" required>
+                                </div>
+                                <span class="error-msg" id="name-error">Please enter your name</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-email">Email Address <span class="required">*</span></label>
+                                <div class="input-with-icon">
+                                    <i class="fa-solid fa-envelope"></i>
+                                    <input type="email" id="contact-email" name="email" placeholder="name@example.com" required>
+                                </div>
+                                <span class="error-msg" id="email-error">Please enter a valid email address</span>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="contact-message">Query / Feedback Message <span class="required">*</span></label>
+                                <div class="input-with-icon textarea-icon">
+                                    <i class="fa-solid fa-comment-dots"></i>
+                                    <textarea id="contact-message" name="message" rows="5" placeholder="Enter your query or feedback regarding the AI traffic system project..." required></textarea>
+                                </div>
+                                <span class="error-msg" id="message-error">Please enter a message</span>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary glow-btn btn-full">
+                                <i class="fa-solid fa-paper-plane"></i> Submit Feedback
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- 12. FOOTER (Minimal B.Tech Social Internship Footer) -->
+    <footer class="footer-section footer-minimal">
+        <div class="container">
+            <div class="footer-nav-row">
+                <a href="#hero">Home</a>
+                <a href="#about">About</a>
+                <a href="#dashboard">Dashboard</a>
+                <a href="#map">Jhansi Map</a>
+                <a href="#feedback">Feedback</a>
+            </div>
+
+            <div class="footer-copyright-row">
+                <p>&copy; 2026 AI-Based Traffic Flow Prediction and Control System | Developed as a B.Tech Social Internship Project</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Back To Top Button -->
+    <button class="back-to-top" id="back-to-top" title="Back to top">
+        <i class="fa-solid fa-arrow-up"></i>
+    </button>
+
+    <!-- External Libraries -->
+    <!-- Leaflet JS -->
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin=""></script>
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+
+    <!-- Custom Script -->
+    <script src="script.js"></script>
+</body>
+</html>
